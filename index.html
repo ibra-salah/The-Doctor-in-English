@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Doctor in English — Dr. Mohamed Ashraf</title>
+  <meta name="description" content="A tribute to Dr. Mohamed Ashraf — an inspiring English language educator whose passion for teaching has shaped countless students." />
+
+  <!-- Google Fonts: Playfair Display (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+       Update these to retheme the entire site
+    ============================================= */
+    :root {
+      --black:       #0A0A0A;
+      --navy:        #1A2744;
+      --navy-light:  #243360;
+      --gold:        #C9A84C;
+      --gold-light:  #E2C47A;
+      --gold-pale:   #F5EDD4;
+      --white:       #FFFFFF;
+      --off-white:   #F8F7F4;
+      --text-dark:   #1C1C1C;
+      --text-body:   #4A4A4A;
+      --text-muted:  #7A7A7A;
+      --border:      #E4E0D8;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --radius-full: 9999px;
+
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.07);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.13);
+
+      --transition: 0.3s ease;
+      --transition-slow: 0.6s ease;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-body);
+      background: var(--off-white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { text-decoration: none; color: inherit; }
+
+    ul { list-style: none; }
+
+    /* =============================================
+       UTILITY CLASSES
+    ============================================= */
+    .container {
+      width: 90%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Gold underline motif — the page's signature element */
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .section-title--light { color: var(--white); }
+
+    /* Gold rule beneath section headings */
+    .gold-rule {
+      display: block;
+      width: 52px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 1rem 0 1.75rem;
+    }
+
+    .gold-rule--center { margin: 1rem auto 1.75rem; }
+
+    .text-center { text-align: center; }
+
+    /* Fade-in on scroll animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--black);
+      padding: 0 5%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.35);
+    }
+
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .navbar__logo img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .navbar__logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .navbar__logo-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .navbar__logo-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .navbar__nav {
+      display: flex;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .navbar__nav a {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 0.03em;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .navbar__nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      border-radius: 1px;
+      transition: width var(--transition);
+    }
+
+    .navbar__nav a:hover,
+    .navbar__nav a.active {
+      color: var(--white);
+    }
+
+    .navbar__nav a:hover::after,
+    .navbar__nav a.active::after {
+      width: 100%;
+    }
+
+    /* Mobile hamburger */
+    .navbar__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .navbar__toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .navbar__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .navbar__toggle.open span:nth-child(2) { opacity: 0; }
+    .navbar__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    .hero {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5% 80px;
+    }
+
+    /* Subtle textured background pattern */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 65% 50%, rgba(26,39,68,0.75) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Decorative large quotation mark */
+    .hero::after {
+      content: '"';
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-55%);
+      font-family: var(--font-display);
+      font-size: clamp(12rem, 22vw, 22rem);
+      line-height: 1;
+      color: rgba(201,168,76,0.07);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 1px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6.5vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero__tagline {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      max-width: 540px;
+      margin-bottom: 2.75rem;
+      line-height: 1.75;
+    }
+
+    .hero__cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background var(--transition), color var(--transition), border-color var(--transition), transform 0.2s ease, box-shadow var(--transition);
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn--gold {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .btn--gold:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Scroll indicator */
+    .hero__scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: scrollBounce 2s ease infinite;
+    }
+
+    .hero__scroll svg { width: 20px; height: 20px; }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* =============================================
+       STATS BAND (between hero & about)
+    ============================================= */
+    .stats-band {
+      background: var(--navy);
+      padding: 3rem 5%;
+    }
+
+    .stats-band__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat__number {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat__label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    .about {
+      padding: 7rem 5%;
+      background: var(--white);
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about__photo-wrap {
+      position: relative;
+    }
+
+    /* Decorative gold frame offset */
+    .about__photo-wrap::before {
+      content: '';
+      position: absolute;
+      top: -18px; left: -18px;
+      right: 18px; bottom: 18px;
+      border: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .about__photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Small gold badge on photo */
+    .about__badge {
+      position: absolute;
+      z-index: 2;
+      bottom: -1.25rem;
+      right: -1.25rem;
+      background: var(--gold);
+      color: var(--black);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.35);
+    }
+
+    .about__badge strong {
+      font-size: 1.5rem;
+      line-height: 1;
+      display: block;
+    }
+
+    .about__text p {
+      color: var(--text-body);
+      margin-bottom: 1.1rem;
+      font-size: 1.02rem;
+    }
+
+    .about__text p:last-of-type { margin-bottom: 0; }
+
+    .about__qualities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.75rem 0;
+    }
+
+    .quality-tag {
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--gold-pale);
+      color: #7A5A1A;
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+
+    /* =============================================
+       COURSES / SERVICES SECTION
+    ============================================= */
+    .courses {
+      padding: 7rem 5%;
+      background: var(--off-white);
+    }
+
+    .courses__header { margin-bottom: 3.5rem; }
+
+    .courses__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-card);
+      border-top: 4px solid var(--gold);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0;
+      background: linear-gradient(to top, rgba(201,168,76,0.04), transparent);
+      transition: height var(--transition);
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .course-card:hover::after { height: 100%; }
+
+    .course-card__icon {
+      width: 52px; height: 52px;
+      background: var(--gold-pale);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+    }
+
+    .course-card__title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .course-card__desc {
+      font-size: 0.93rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .course-card__tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      background: rgba(201,168,76,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.25);
+    }
+
+    /* =============================================
+       TESTIMONIALS SECTION
+    ============================================= */
+    .testimonials {
+      padding: 7rem 5%;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle background decoration */
+    .testimonials::before {
+      content: '"';
+      position: absolute;
+      left: -2%;
+      top: -5%;
+      font-family: var(--font-display);
+      font-size: 30rem;
+      color: rgba(255,255,255,0.025);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .testimonials__header { margin-bottom: 3.5rem; }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: var(--radius-md);
+      padding: 2.25rem 2rem;
+      transition: background var(--transition), border-color var(--transition);
+      backdrop-filter: blur(4px);
+    }
+
+    .testimonial-card:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    /* Opening quotation mark decoration */
+    .testimonial-card__quote-mark {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: 0.8;
+      margin-bottom: 1rem;
+      display: block;
+      opacity: 0.7;
+    }
+
+    .testimonial-card__text {
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      display: block;
+    }
+
+    .author-detail {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    .contact {
+      padding: 7rem 5%;
+      background: var(--white);
+    }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact__info p {
+      color: var(--text-body);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+
+    .contact__channels {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-channel {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--off-white);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .contact-channel:hover {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+    }
+
+    .contact-channel__icon {
+      width: 38px; height: 38px;
+      background: var(--gold);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Contact Form */
+    .contact__form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--off-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+      background: var(--white);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-success {
+      display: none;
+      background: #f0faf3;
+      border: 1.5px solid #4CAF50;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: #2E7D32;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .footer {
+      background: var(--black);
+      padding: 3rem 5%;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .footer__logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer__logo img {
+      height: 36px;
+      opacity: 0.85;
+    }
+
+    .footer__logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .footer__logo-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      white-space: nowrap;
+    }
+
+    .footer__logo-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .footer__tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer__links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      transition: color var(--transition);
+    }
+
+    .footer__links a:hover { color: var(--gold); }
+
+    .footer__copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer__copy span { color: var(--gold); }
+
+    /* =============================================
+       RESPONSIVE — TABLET & MOBILE
+    ============================================= */
+    @media (max-width: 900px) {
+      .about__grid { grid-template-columns: 1fr; gap: 3rem; }
+
+      .about__photo-wrap {
+        max-width: 380px;
+        margin: 0 auto;
+      }
+
+      .contact__grid { grid-template-columns: 1fr; gap: 3rem; }
+
+      .navbar__nav {
+        position: fixed;
+        top: 70px; left: 0; right: 0;
+        background: var(--black);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem 5% 2rem;
+        gap: 1.5rem;
+        border-top: 1px solid rgba(201,168,76,0.15);
+        transform: translateY(-120%);
+        transition: transform 0.4s ease;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      }
+
+      .navbar__nav.open { transform: translateY(0); }
+
+      .navbar__nav a { font-size: 1rem; }
+
+      .navbar__toggle { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero__cta-group { flex-direction: column; }
+      .hero__cta-group .btn { text-align: center; justify-content: center; }
+
+      .about__photo-wrap::before { display: none; }
+      .about__badge { width: 76px; height: 76px; font-size: 0.6rem; }
+      .about__badge strong { font-size: 1.25rem; }
+    }
+
+    /* =============================================
+       REDUCED MOTION
+    ============================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+      .hero__scroll { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVBAR
+  =========================================== -->
+  <header class="navbar" id="navbar" role="banner">
+    <a class="navbar__logo" href="#home" aria-label="The Doctor in English — Home">
+      <img src="https://i.postimg.cc/NjQLQZJb/Picsart-26-06-20-04-43-18-681.png" alt="The Doctor in English logo" />
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-title">The Doctor in English</span>
+        <span class="navbar__logo-subtitle">Dr. Mohamed Ashraf</span>
+      </div>
+    </a>
+
+    <nav class="navbar__nav" id="navMenu" role="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- ==========================================
+       HERO
+  =========================================== -->
+  <section class="hero" id="home" aria-label="Welcome">
+    <div class="hero__inner">
+      <span class="hero__eyebrow fade-in">Welcome to</span>
+
+      <h1 class="hero__title fade-in fade-in-delay-1">
+        The Doctor<br />
+        <em>in English</em>
+      </h1>
+
+      <p class="hero__tagline fade-in fade-in-delay-2">
+        Where language becomes more than words — it becomes confidence, connection, and possibility. With Dr. Mohamed Ashraf, every lesson is a step toward fluency and excellence.
+      </p>
+
+      <div class="hero__cta-group fade-in fade-in-delay-3">
+        <a href="#courses" class="btn btn--gold">Explore Courses</a>
+        <a href="#about" class="btn btn--outline">Meet Dr. Ashraf</a>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ==========================================
+       STATS BAND
+  =========================================== -->
+  <section class="stats-band" aria-label="Key highlights">
+    <div class="stats-band__grid">
+      <div class="fade-in">
+        <p class="stat__number">10+</p>
+        <p class="stat__label">Years of Teaching</p>
+      </div>
+      <div class="fade-in fade-in-delay-1">
+        <p class="stat__number">500+</p>
+        <p class="stat__label">Students Taught</p>
+      </div>
+      <div class="fade-in fade-in-delay-2">
+        <p class="stat__number">100%</p>
+        <p class="stat__label">Passion for Language</p>
+      </div>
+      <div class="fade-in fade-in-delay-3">
+        <p class="stat__number">∞</p>
+        <p class="stat__label">Impact on Lives</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ABOUT
+  =========================================== -->
+  <section class="about" id="about" aria-label="About Dr. Mohamed Ashraf">
+    <div class="container">
+      <div class="about__grid">
+
+        <!-- Photo column -->
+        <div class="about__photo-wrap fade-in">
+          <img
+            class="about__photo"
+            src="https://i.postimg.cc/0y9r9hWB/Picsart-26-06-20-04-44-07-229.jpg"
+            alt="Dr. Mohamed Ashraf — English Language Educator"
+          />
+          <div class="about__badge" aria-label="English Doctor">
+            <strong>Dr.</strong>
+            English<br />Expert
+          </div>
+        </div>
+
+        <!-- Text column -->
+        <div class="about__text">
+          <span class="section-label fade-in">About the Teacher</span>
+
+          <h2 class="section-title fade-in fade-in-delay-1">
+            Dr. Mohamed Ashraf
+          </h2>
+          <span class="gold-rule fade-in fade-in-delay-1"></span>
+
+          <p class="fade-in fade-in-delay-2">
+            Dr. Mohamed Ashraf is not just an English teacher — he is a mentor, a motivator, and a guide who has dedicated his career to transforming the way students experience the English language. With over a decade of classroom experience, his teaching transcends grammar rules and vocabulary lists.
+          </p>
+          <p class="fade-in fade-in-delay-2">
+            What sets Dr. Ashraf apart is his deep belief that language is a gateway to opportunity. He approaches every student as an individual with unique strengths, patiently nurturing their confidence until they find their own voice in English. His lessons blend structure with creativity, discipline with encouragement.
+          </p>
+          <p class="fade-in fade-in-delay-2">
+            A trusted figure to countless students and families, Dr. Ashraf has guided pupils through national exams, helped graduates prepare for professional environments, and sparked a genuine love for the English language in those who once feared it.
+          </p>
+
+          <div class="about__qualities fade-in fade-in-delay-3">
+            <span class="quality-tag">Patient Mentor</span>
+            <span class="quality-tag">Exam Expert</span>
+            <span class="quality-tag">Creative Educator</span>
+            <span class="quality-tag">Grammar Authority</span>
+            <span class="quality-tag">Fluency Coach</span>
+            <span class="quality-tag">Student-First</span>
+          </div>
+
+          <a href="#contact" class="btn btn--gold fade-in fade-in-delay-4">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       COURSES / SERVICES
+  =========================================== -->
+  <section class="courses" id="courses" aria-label="Courses and Services">
+    <div class="container">
+      <div class="courses__header text-center fade-in">
+        <span class="section-label">What's on Offer</span>
+        <h2 class="section-title">Courses &amp; Programs</h2>
+        <span class="gold-rule gold-rule--center"></span>
+        <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto; font-size: 0.97rem;">
+          Whether you're a secondary school student preparing for final exams or an adult learner seeking fluency, Dr. Ashraf offers a tailored path for every goal.
+        </p>
+      </div>
+
+      <div class="courses__grid">
+
+        <!-- Card 1 -->
+        <article class="course-card fade-in">
+          <div class="course-card__icon" aria-hidden="true">📘</div>
+          <h3 class="course-card__title">Secondary School English</h3>
+          <p class="course-card__desc">
+            Comprehensive coverage of the secondary school English curriculum — grammar, reading comprehension, writing, and oral expression — with a focus on building strong exam technique and long-term understanding.
+          </p>
+          <span class="course-card__tag">Grades 10–12</span>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="course-card fade-in fade-in-delay-1">
+          <div class="course-card__icon" aria-hidden="true">🎓</div>
+          <h3 class="course-card__title">Exam Preparation</h3>
+          <p class="course-card__desc">
+            Targeted preparation for Thanawiya Amma and other national exams. Dr. Ashraf's proven strategies help students master question formats, manage exam time, and walk in with genuine confidence.
+          </p>
+          <span class="course-card__tag">High-Stakes Exams</span>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="course-card fade-in fade-in-delay-2">
+          <div class="course-card__icon" aria-hidden="true">🗣️</div>
+          <h3 class="course-card__title">Conversational English</h3>
+          <p class="course-card__desc">
+            Move beyond the textbook and develop the ability to think and speak in English naturally. Sessions focus on pronunciation, everyday vocabulary, and fluency through guided, low-pressure conversation practice.
+          </p>
+          <span class="course-card__tag">All Levels</span>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="course-card fade-in fade-in-delay-3">
+          <div class="course-card__icon" aria-hidden="true">✍️</div>
+          <h3 class="course-card__title">Writing &amp; Composition</h3>
+          <p class="course-card__desc">
+            From structured paragraphs to cohesive essays, students learn to express their ideas clearly, creatively, and correctly in writing — a skill that serves them far beyond the classroom.
+          </p>
+          <span class="course-card__tag">Composition Skills</span>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="course-card fade-in fade-in-delay-1">
+          <div class="course-card__icon" aria-hidden="true">📖</div>
+          <h3 class="course-card__title">Grammar Foundations</h3>
+          <p class="course-card__desc">
+            A structured deep dive into English grammar for learners who need to solidify the fundamentals. Tenses, sentence construction, punctuation, and syntax — taught with clarity and patience.
+          </p>
+          <span class="course-card__tag">Beginner–Intermediate</span>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="course-card fade-in fade-in-delay-2">
+          <div class="course-card__icon" aria-hidden="true">🌟</div>
+          <h3 class="course-card__title">Private Tutoring</h3>
+          <p class="course-card__desc">
+            One-on-one sessions designed around the individual student's specific needs, pace, and goals. The most personal and effective way to accelerate progress in English.
+          </p>
+          <span class="course-card__tag">Personalized</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TESTIMONIALS
+  =========================================== -->
+  <section class="testimonials" id="testimonials" aria-label="Student Testimonials">
+    <div class="container">
+      <div class="testimonials__header text-center fade-in">
+        <span class="section-label" style="color: var(--gold-light);">Words from Students</span>
+        <h2 class="section-title section-title--light">What They Say</h2>
+        <span class="gold-rule gold-rule--center"></span>
+      </div>
+
+      <div class="testimonials__grid">
+
+        <!-- Testimonial 1 -->
+        <article class="testimonial-card fade-in">
+          <span class="testimonial-stars" aria-label="5 stars">★★★★★</span>
+          <span class="testimonial-card__quote-mark" aria-hidden="true">"</span>
+          <p class="testimonial-card__text">
+            Dr. Ashraf didn't just teach me English — he taught me to believe in myself. Before his classes, I dreaded every grammar exercise. By the end of the year, I was the one helping my classmates. His patience and encouragement changed everything for me.
+          </p>
+          <div class="testimonial-card__author">
+            <div class="author-avatar" aria-hidden="true">S</div>
+            <div>
+              <span class="author-name">Sara M.</span>
+              <span class="author-detail">Former Secondary Student, 2022</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 2 -->
+        <article class="testimonial-card fade-in fade-in-delay-1">
+          <span class="testimonial-stars" aria-label="5 stars">★★★★★</span>
+          <span class="testimonial-card__quote-mark" aria-hidden="true">"</span>
+          <p class="testimonial-card__text">
+            I came to Dr. Ashraf three months before my Thanawiya exams, panicking. He sat with me, assessed exactly where I was struggling, and built a plan. I walked into that exam room calm and prepared. I got 95%. I owe that to him entirely.
+          </p>
+          <div class="testimonial-card__author">
+            <div class="author-avatar" aria-hidden="true">A</div>
+            <div>
+              <span class="author-name">Ahmed K.</span>
+              <span class="author-detail">Exam Preparation Student, 2023</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 3 -->
+        <article class="testimonial-card fade-in fade-in-delay-2">
+          <span class="testimonial-stars" aria-label="5 stars">★★★★★</span>
+          <span class="testimonial-card__quote-mark" aria-hidden="true">"</span>
+          <p class="testimonial-card__text">
+            What makes Dr. Ashraf remarkable is that he never makes you feel stupid for not knowing something. Every question is welcomed. Every mistake is a lesson. I went from barely forming sentences to holding real conversations in English. He's in a class of his own.
+          </p>
+          <div class="testimonial-card__author">
+            <div class="author-avatar" aria-hidden="true">N</div>
+            <div>
+              <span class="author-name">Nour T.</span>
+              <span class="author-detail">Conversational English Student, 2024</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CONTACT
+  =========================================== -->
+  <section class="contact" id="contact" aria-label="Contact Dr. Ashraf">
+    <div class="container">
+      <div class="contact__grid">
+
+        <!-- Left: Info -->
+        <div>
+          <span class="section-label fade-in">Get in Touch</span>
+          <h2 class="section-title fade-in fade-in-delay-1">Let's Start Your Journey</h2>
+          <span class="gold-rule fade-in fade-in-delay-1"></span>
+          <p class="fade-in fade-in-delay-2">
+            Whether you have a question about courses, want to book a session, or simply want to learn more about what Dr. Ashraf offers — reach out. Every conversation starts with a single message.
+          </p>
+
+          <div class="contact__channels fade-in fade-in-delay-3">
+            <a href="tel:+20100000000" class="contact-channel">
+              <div class="contact-channel__icon" aria-hidden="true">📞</div>
+              <div>
+                <strong style="display:block; font-size:0.82rem; margin-bottom:0.1rem;">Phone</strong>
+                <!-- Update with real number -->
+                +20 100 000 0000
+              </div>
+            </a>
+            <a href="https://wa.me/20100000000" target="_blank" rel="noopener noreferrer" class="contact-channel">
+              <div class="contact-channel__icon" aria-hidden="true">💬</div>
+              <div>
+                <strong style="display:block; font-size:0.82rem; margin-bottom:0.1rem;">WhatsApp</strong>
+                Message on WhatsApp
+              </div>
+            </a>
+            <div class="contact-channel">
+              <div class="contact-channel__icon" aria-hidden="true">📍</div>
+              <div>
+                <strong style="display:block; font-size:0.82rem; margin-bottom:0.1rem;">Location</strong>
+                <!-- Update with real location -->
+                Mansoura, Egypt
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div>
+          <form class="contact__form fade-in fade-in-delay-2" id="contactForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="Your first name" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Your last name" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="interest">I'm interested in…</label>
+              <select id="interest" name="interest">
+                <option value="">Choose a course or service</option>
+                <option>Secondary School English</option>
+                <option>Exam Preparation</option>
+                <option>Conversational English</option>
+                <option>Writing &amp; Composition</option>
+                <option>Grammar Foundations</option>
+                <option>Private Tutoring</option>
+                <option>Other / General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" placeholder="Tell Dr. Ashraf what you're looking for, your current level, or any questions you have…" required></textarea>
+            </div>
+
+            <div class="form-success" id="formSuccess" role="alert">
+              ✓ Thank you! Your message has been sent. Dr. Ashraf will be in touch soon.
+            </div>
+
+            <button type="submit" class="btn btn--gold" style="width: 100%; justify-content: center;">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <a class="footer__logo" href="#home" aria-label="The Doctor in English — Back to top">
+        <img src="https://i.postimg.cc/NjQLQZJb/Picsart-26-06-20-04-43-18-681.png" alt="The Doctor in English logo" />
+        <div class="footer__logo-text">
+          <span class="footer__logo-title">The Doctor in English</span>
+          <span class="footer__logo-subtitle">Dr. Mohamed Ashraf</span>
+        </div>
+      </a>
+
+      <p class="footer__tagline">
+        "Teaching is not a profession — it's a calling."
+      </p>
+
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <p class="footer__copy">
+        &copy; 2025 The Doctor in English — Dr. Mohamed Ashraf.
+        Built with <span>♥</span> as a gift of appreciation.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT
+  =========================================== -->
+  <script>
+    /* -----------------------------------------------
+       NAVBAR: scroll shadow + mobile menu toggle
+    ----------------------------------------------- */
+    const navbar     = document.getElementById('navbar');
+    const navToggle  = document.getElementById('navToggle');
+    const navMenu    = document.getElementById('navMenu');
+    const navLinks   = navMenu.querySelectorAll('a');
+
+    // Add shadow when scrolled
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Toggle mobile menu
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close menu when a link is clicked
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* -----------------------------------------------
+       ACTIVE NAV LINK on scroll (IntersectionObserver)
+    ----------------------------------------------- */
+    const sections = document.querySelectorAll('section[id]');
+
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle(
+              'active',
+              link.getAttribute('href') === `#${entry.target.id}`
+            );
+          });
+        }
+      });
+    }, { threshold: 0.35, rootMargin: '-70px 0px 0px 0px' });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    /* -----------------------------------------------
+       FADE-IN ANIMATIONS (IntersectionObserver)
+    ----------------------------------------------- */
+    const fadeEls = document.querySelectorAll('.fade-in');
+
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target); // fire once
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => fadeObserver.observe(el));
+
+    /* -----------------------------------------------
+       CONTACT FORM — front-end simulation
+    ----------------------------------------------- */
+    const contactForm  = document.getElementById('contactForm');
+    const formSuccess  = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Basic validation
+      const fname   = document.getElementById('fname').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!fname || !email || !message) {
+        alert('Please fill in your name, email, and message before sending.');
+        return;
+      }
+
+      // Simulate send (no backend)
+      const btn = this.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        formSuccess.style.display = 'block';
+        btn.textContent = 'Message Sent ✓';
+        btn.style.background = '#4CAF50';
+        btn.style.borderColor = '#4CAF50';
+        contactForm.reset();
+      }, 1200);
+    });
+
+    /* -----------------------------------------------
+       HERO: initial fade-in trigger for above-fold
+    ----------------------------------------------- */
+    // Elements in the hero are visible on load — trigger immediately
+    document.querySelectorAll('.hero .fade-in').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 130);
+    });
+  </script>
+
+</body>
+</html>
